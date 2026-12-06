@@ -1,0 +1,117 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#castle {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #e0e0e0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+}
+
+#status {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 8px 14px;
+  background: rgba(0,0,0,0.6);
+  border: 2px solid #555;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  pointer-events: auto;
+}
+
+#status.connected {
+  color: #4ade80;
+  border-color: #4ade80;
+  box-shadow: 0 0 10px rgba(74,222,128,0.3);
+}
+
+#status.disconnected {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.game-list {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+#hint {
+  position: absolute;
+  bottom: 40px;
+  font-size: 16px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.game-card {
+  pointer-events: auto;
+  width: 220px;
+  padding: 20px;
+  background: rgba(60, 60, 70, 0.85);
+  border: 3px solid #8b7355;
+  border-radius: 12px;
+  text-align: center;
+  color: #f0e6d2;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.25);
+}
+
+.game-card:active {
+  transform: translateY(-2px);
+}
+
+.game-card h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.game-card p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+@media (max-width: 700px) {
+  .game-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .game-card {
+    width: 80vw;
+    max-width: 260px;
+  }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hra – Hradní lobby</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div id="ui">
+    <div id="header">
+      <button id="backBtn">← Zpět do lobby</button>
+      <span id="gameTitle"></span>
+      <span id="turnInfo"></span>
+    </div>
+    <div id="players"></div>
+    <div id="messages"></div>
+    <canvas id="gameCanvas"></canvas>
+    <div id="overlay">
+      <h2 id="overlayTitle"></h2>
+      <p id="overlayText"></p>
+      <button id="overlayBtn">OK</button>
+    </div>
+  </div>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    window.gameType = urlParams.get('game') || 'tic-tac-toe';
+    window.playerName = urlParams.get('name') || localStorage.getItem('castlePlayer') || 'Hráč';
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/game-common.js"></script>
+  <script src="js/tictactoe.js"></script>
+  <script src="js/chess.js"></script>
+  <script src="js/pool.js"></script>
+  <script src="js/init.js"></script>
+</body>
+</html>

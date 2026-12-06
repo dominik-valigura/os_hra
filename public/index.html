@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hradní lobby – výběr hry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="castle"></canvas>
+
+  <div id="hud">
+    <div id="status" class="disconnected">⚫ Připojování k hradu...</div>
+    <div id="games" class="game-list"></div>
+    <div id="hint">Klikni na kamennou desku pro výběr hry</div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
